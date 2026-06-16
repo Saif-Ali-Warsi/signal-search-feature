@@ -1,0 +1,9 @@
+<div class="wrapper">
+  <input type="text" placeholder="Search.." (input)="searchText.set($any($event.target).value)" />
+  <br /><br />
+  @for (product of filteredProducts(); track product.item) {
+    <p>{{ product.item }}</p>
+  } @empty {
+    <p>No Products Found</p>
+  }
+</div>

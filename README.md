@@ -1,59 +1,104 @@
-# SignalSearchFeature
+# Angular Signals Product Search
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.28.
+A simple Angular application built to learn and understand Angular Signals. This project demonstrates how to use `signal()` and `computed()` to create a reactive product search feature without RxJS, subscriptions, or complex state management.
 
-## Development server
+## Features
 
-To start a local development server, run:
+* Display a list of products
+* Search products in real time
+* Reactive filtering using Angular Signals
+* Uses `signal()` for state management
+* Uses `computed()` for derived state
+* Built with Angular Standalone Components
+
+## Concepts Covered
+
+### Signals
+
+Stores application state.
+
+```ts
+products = signal([...]);
+searchText = signal('');
+```
+
+### Computed Signals
+
+Derives data from existing signals.
+
+```ts
+filteredProducts = computed(() =>
+  this.products().filter(product =>
+    product.item
+      .toLowerCase()
+      .includes(this.searchText().toLowerCase())
+  )
+);
+```
+
+### Reactive UI Updates
+
+Whenever the search text changes, Angular automatically recalculates the filtered product list and updates the UI.
+
+## Project Structure
+
+```text
+src/
+ ├── app/
+ │    ├── products/
+ │    │    ├── products.ts
+ │    │    ├── products.html
+ │    │    └── products.scss
+ │    └── app.ts
+```
+
+## Learning Outcome
+
+This project helped me understand:
+
+* Difference between normal variables and Signals
+* Reading Signal values using `()`
+* Updating Signals using `set()`
+* Creating derived state with `computed()`
+* Automatic UI updates without subscriptions
+* Signal-based reactive programming in Angular
+
+## Technologies Used
+
+* Angular
+* TypeScript
+* HTML
+* SCSS
+* Angular Signals
+
+## Future Enhancements
+
+* Add category filtering
+* Add sorting functionality
+* Add product count using `computed()`
+* Move state into a service
+* Persist search history using `effect()` and Local Storage
+
+## Run Locally
 
 ```bash
+git clone <repository-url>
+
+cd angular-signals-product-search
+
+npm install
+
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate to:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Author
 
-```bash
-ng generate --help
-```
+Saif Ali Warsi
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+GitHub: https://github.com/Saif-Ali-Warsi

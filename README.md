@@ -1,3 +1,5 @@
+A Signal is Angular's reactive state container. It stores state, tracks where that state is used, and automatically updates dependent computed values and the UI whenever the state changes.
+
 # Angular Signals Product Search
 
 A simple Angular application built to learn and understand Angular Signals. This project demonstrates how to use `signal()` and `computed()` to create a reactive product search feature without RxJS, subscriptions, or complex state management.
